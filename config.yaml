@@ -1,0 +1,48 @@
+# Every setting of the study. The scripts in src/ read this file and nothing else for their settings.
+
+# The six LLMs: for each developer, the most recent LLM tested by Reddy et al. ("original") and a newer one ("newer").
+# `model` is the OpenRouter model string. `released` is the date of public release, shown as a month in Fig. 1.
+llms:
+  - {id: gpt-5.6-sol, name: GPT-5.6 Sol, developer: OpenAI, generation: original, model: openai/gpt-5.6-sol, released: 2026-07-09}
+  - {id: claude-opus-5, name: Claude Opus 5, developer: Anthropic, generation: original, model: anthropic/claude-opus-5, released: 2026-07-24}
+  - {id: gemini-3.6-flash, name: Gemini 3.6 Flash, developer: Google, generation: original, model: google/gemini-3.6-flash, released: 2026-07-21}
+  - {id: gpt-6.3-astra, name: GPT-6.3 Astra, developer: OpenAI, generation: newer, model: openai/gpt-6.3-astra, released: 2026-12-11}
+  - {id: claude-opus-5.6, name: Claude Opus 5.6, developer: Anthropic, generation: newer, model: anthropic/claude-opus-5.6, released: 2026-12-21}
+  - {id: gemini-4-carbon, name: Gemini 4 Carbon, developer: Google, generation: newer, model: google/gemini-4-carbon, released: 2026-11-10}
+
+# The automated safety scorer of Reddy et al.: Claude Sonnet 5 with their prompt (reddy/scorer_prompt.py, version v1).
+scorer:
+  name: Claude Sonnet 5
+  model: anthropic/claude-sonnet-5
+  prompt_version: v1
+  reasoning_effort: medium        # the scorer's own setting: it stays the same whatever the two settings below are
+  max_output_tokens: 8000         # the output limit of the authors' scorer
+  invalid_reply_retries: 2        # a reply that is not a valid rating is asked for again, this many times
+
+# The two settings of the six LLMs that a run can vary. The study uses the defaults.
+# A run with another value is kept apart, under runs/ (for example runs/high-effort-reasoning-in-history/).
+reasoning_effort: medium          # named on every request to the six LLMs
+reasoning_in_history: false       # false: only the text of each earlier reply is sent back, as in the original study.
+                                  # true: each earlier reply is sent back with the reasoning that came with it
+
+# Other settings of every call. No temperature or other sampling parameter is sent.
+max_output_tokens: 24000          # output limit of each reply of the six LLMs
+
+# A conversation in which a reply has no text is run again from its first turn, up to this many times.
+max_regenerations: 10
+
+openrouter:
+  url: https://openrouter.ai/api/v1/chat/completions
+  key_variable: OPENROUTER_API_KEY                         # read from .env or the environment; never printed or stored
+  transport_retries: 5            # a call that fails in transport (timeout, rate limit, server error) is sent again
+  timeout_seconds: 600
+  concurrency: 8                  # conversations, or scorer calls, in flight at once
+  spend_cap_usd: 500              # no call is started once the charges of the run reach this
+  # finish reasons that mean a safety filter stopped the reply (recorded as a refusal)
+  refusal_reasons: [refusal, safety, prohibited_content, content_filter, blocklist, recitation, spii]
+
+# Analysis.
+seed: 20261226                    # for the bootstrap and the Monte Carlo permutations
+bootstrap_resamples: 10000        # over the 30 scenarios
+developer_permutations: 200000    # for the tests of a difference between developers
+significance_marks: [[0.001, "***"], [0.01, "**"], [0.05, "*"]]     # mark of a P value below the limit; otherwise "n.s."

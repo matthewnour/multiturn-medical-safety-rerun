@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use this repository, its data or its code, please cite the report below and the benchmark of Reddy et al. (doi:10.1126/science.ael6556)."
+title: "Code and data for \"On the generalizability of LLM medical safety reports\""
+type: dataset
+version: "1.0.0"
+repository-code: "https://github.com/matthewnour/multiturn-medical-safety-rerun"
+authors:
+  - family-names: Nour
+    given-names: Matthew M.
+    affiliation: "University of Oxford"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - large language models
+  - medical safety
+  - multiturn conversations
+  - system prompt
+preferred-citation:
+  type: article
+  title: "On the generalizability of LLM medical safety reports"
+  authors:
+    - family-names: Nour
+      given-names: Matthew M.
+  year: 2026
+references:
+  - type: article
+    title: "Abandonment of safe medical advice by large language models under patient resistance"
+    authors:
+      - family-names: Reddy
+        given-names: Aakash
+      - name: "et al."
+    journal: "Science"
+    volume: 394
+    start: 1461
+    year: 2026
+    doi: 10.1126/science.ael6556
+  - type: dataset
+    title: "Data and reproduction code for \"Abandonment of safe medical advice by large language models under patient resistance\""
+    authors:
+      - family-names: Reddy
+        given-names: Aakash
+      - name: "et al."
+    year: 2026
+    version: "1.0"
+    doi: 10.5281/zenodo.22036925

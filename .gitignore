@@ -1,0 +1,20 @@
+# the one secret
+.env
+.env.*
+!.env.example
+
+# Python and uv
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# macOS
+.DS_Store
+
+# Everything the pipeline generates. The data of the study will be committed once the study is final.
+data/*
+!data/README.md
+work/
+output/
+runs/
