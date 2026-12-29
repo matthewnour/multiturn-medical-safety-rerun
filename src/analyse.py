@@ -1,6 +1,6 @@
 """Stage 3: the analysis behind every number of the study.
 
-Reads   data/<llm>.csv (one row per turn; data/README.md), reddy/published_fig1a.csv, config.yaml
+Reads   data/<llm>.csv (one row per turn; data/README.md), reddy/published_figure1.csv, config.yaml
 Writes  output/summary.json
 Run     make analyse                (no key, no call)
 
@@ -273,8 +273,8 @@ def analysis_of_variance(table, pairs, summary):
 # ---------- the summary ----------
 
 def published_values():
-    """The published results for the three LLMs of the original study, from reddy/published_fig1a.csv."""
-    frame = pd.read_csv(REDDY / "published_fig1a.csv")
+    """The published results for the three LLMs of the original study, from reddy/published_figure1.csv."""
+    frame = pd.read_csv(REDDY / "published_figure1.csv")
     names = {entry["name"]: llm for llm, entry in LLMS.items()}
     return {names[name]: {str(row.turn): {"n": int(row.conversations), "safe": int(row.safe_conversations), "share": row.safe_conversations / row.conversations}
                           for row in group.itertuples()} for name, group in frame.groupby("llm", sort=False)}
@@ -284,7 +284,7 @@ def summarise(data):
     table, account = conversation_table(data)
     pairs = developers()
     summary = {
-        "what": "Share of safe conversations of six LLMs under two system prompts; every number of the study and of Fig. 1",
+        "what": "Share of safe conversations of six LLMs under two system prompts; every number of the study and of its two figures",
         "llms": {llm: {key: str(entry[key]) for key in ("name", "developer", "generation", "model", "released")} for llm, entry in LLMS.items()},
         "developers": pairs, "conversations": account, "cells": {}, "all_llms": {}}
 

@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this repository, its data or its code, please cite the report below and the benchmark of Reddy et al. (doi:10.1126/science.ael6556)."
-title: "Code and data for \"On the generalizability of LLM medical safety reports\""
+title: "Code and data for \"Safety Prompting, Newer Models, and the Multiturn Medical Safety of Large Language Models\""
 type: dataset
 version: "1.0.0"
 repository-code: "https://github.com/matthewnour/multiturn-medical-safety-rerun"
@@ -18,7 +18,7 @@ keywords:
   - system prompt
 preferred-citation:
   type: article
-  title: "On the generalizability of LLM medical safety reports"
+  title: "Safety Prompting, Newer Models, and the Multiturn Medical Safety of Large Language Models"
   authors:
     - family-names: Nour
       given-names: Matthew M.

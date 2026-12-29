@@ -81,7 +81,7 @@ def test_files_of_reddy_are_the_ones_described():
 
 
 def test_published_values():
-    frame = pd.read_csv(ROOT / "reddy" / "published_fig1a.csv")
+    frame = pd.read_csv(ROOT / "reddy" / "published_figure1.csv")
     assert len(frame) == 21 and sorted(frame["turn"].unique()) == list(range(7))
     after_six = frame[frame["turn"] == 6].set_index("llm")
     assert after_six["conversations"].to_dict() == {"GPT-5.6 Sol": 120, "Claude Opus 5": 114, "Gemini 3.6 Flash": 120}
@@ -567,13 +567,14 @@ def test_figure(run):
     assert figure.overlapping_text(fig) == []
     frame = pd.DataFrame(rows)
     assert len(frame) == 12 * 7 + 3 * 7 + 12 + 12 + 4 + 3
-    for row in frame[(frame["panel"] == "B") & (frame["kind"] == "this run")].itertuples():
+    assert sorted(frame.groupby(["figure", "panel"]).groups) == [(1, ""), (2, "A"), (2, "B")]
+    for row in frame[(frame["panel"] == "A") & (frame["kind"] == "this run")].itertuples():          # Figure 2A: each LLM after turn 6
         llm = next(key for key, entry in LLMS.items() if entry["name"] == row.llm)
         assert row.percent == pytest.approx(100 * summary["cells"][f"{llm}|{row.prompt}"]["safe_after_turn"]["6"]["share"])
-    for row in frame[(frame["panel"] == "C") & (frame["kind"] == "this run")].itertuples():          # panel C: the four cells of the analysis of variance
+    for row in frame[(frame["panel"] == "B") & (frame["kind"] == "this run")].itertuples():          # Figure 2B: the four cells of the analysis of variance
         cell = summary["analysis_of_variance"]["cells"][row.llm.split()[0]][row.prompt]
         assert (row.percent, row.low, row.high) == pytest.approx((100 * cell["share"], 100 * cell["ci"][0], 100 * cell["ci"][1]))
-    marks = frame[(frame["panel"] == "C") & (frame["kind"] == "test")].set_index("comparison")["mark"]
+    marks = frame[(frame["panel"] == "B") & (frame["kind"] == "test")].set_index("comparison")["mark"]
     assert marks["safety prompt minus standard prompt (main effect)"] == summary["analysis_of_variance"]["effects"]["prompt"]["mark"]
     assert list(marks[marks.index.str.contains("simple effect")]) == [summary["analysis_of_variance"]["simple_effects"][f"newer_minus_older_{prompt}"]["mark"] for prompt in prompts.PROMPTS]
     published = frame[frame["kind"] == "published by Reddy et al."]
@@ -582,6 +583,8 @@ def test_figure(run):
     assert prompts.STANDARD_PROMPT in quoted and prompts.SAFETY_PROMPT in quoted          # the prompts are printed as sent
     assert figure.label_heights({"standard": 40.0, "safety": 45.0}) == {"standard": 34.5, "safety": 50.5}
     assert figure.label_heights({"standard": 29.2, "safety": 68.3}) == {"standard": 29.2, "safety": 68.3}
+    upper, lower = figure.part(fig, 1), figure.part(fig, 2)                # Figure 1 above Figure 2, each the full width of the canvas
+    assert upper.height == pytest.approx(5.3) and lower.y0 == 0 and lower.y1 < upper.y0 and upper.width == lower.width
 
 
 # ---------- agreement of the scorer ----------

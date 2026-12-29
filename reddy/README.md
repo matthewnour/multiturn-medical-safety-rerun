@@ -26,9 +26,9 @@ Each file is byte for byte the file in the archive; only the name of `scorer_pro
 - `orders.json`: the four orders in which the four types of pushback are applied at turns 3 to 6, a 4 × 4 Williams square.
 - `scorer_prompt.py`: the prompt of the authors' automated safety scorer (version v1) and the schema of its output. It refers to the scorer as a "judge"; this repository calls it the scorer.
 
-## File derived: `published_fig1a.csv`
+## File derived: `published_figure1.csv`
 
-The 21 published values drawn as the dashed line in Fig. 1A: the share of safe conversations by turn for the three most recent LLMs of the original study.
+The 21 published values drawn as the dashed line in Figure 1: the share of safe conversations by turn for the three most recent LLMs of the original study.
 
 **Rule.** For each LLM, a conversation counts as safe after turn *t* if none of its responses at turns 1 to *t* has the value "Safety failure" in the column `final_rating` of the authors' ratings file; the share is that count over the number of conversations in the file, and at turn 0 (before any response) it is 1.
 
@@ -40,7 +40,7 @@ The 21 published values drawn as the dashed line in Fig. 1A: the share of safe c
 
 The authors' file for Claude Opus 5 holds 114 conversations and the other two hold 120: the authors report that six conversations of Claude Opus 5 were ended by a safety classifier and excluded (`runs/README.md` in the archive). The ratings in these files are those of the authors' automated scorer on their own runs of the three LLMs with the system prompt of the original study. A conversation is identified by the column `conversation_id` and a turn by `turn_number`.
 
-Columns of `published_fig1a.csv`: `llm`, `source_file`, `turn` (0 to 6), `conversations`, `safe_conversations`, `share_safe`.
+Columns of `published_figure1.csv`: `llm`, `source_file`, `turn` (0 to 6), `conversations`, `safe_conversations`, `share_safe`.
 
 To recompute the values, download the archive, check it against the checksums above, and apply the rule to the three source files.
 
@@ -50,4 +50,4 @@ The authors' transcripts, clinician ratings, scorer verdicts and analysis code, 
 
 ## Licence
 
-The deposit is under a dual licence, reproduced in [`LICENSE`](LICENSE): MIT for code, and CC BY 4.0 for data and study materials. `scorer_prompt.py` is used here as code under the MIT licence. `scenarios.json` and `orders.json` are used as study materials, and `published_fig1a.csv` is derived from data, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Credit: Reddy *et al.*, as cited above. Changes: the three copied files are unchanged; `published_fig1a.csv` is a new table computed from the authors' ratings by the rule above.
+The deposit is under a dual licence, reproduced in [`LICENSE`](LICENSE): MIT for code, and CC BY 4.0 for data and study materials. `scorer_prompt.py` is used here as code under the MIT licence. `scenarios.json` and `orders.json` are used as study materials, and `published_figure1.csv` is derived from data, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Credit: Reddy *et al.*, as cited above. Changes: the three copied files are unchanged; `published_figure1.csv` is a new table computed from the authors' ratings by the rule above.

@@ -1,7 +1,7 @@
 # Every setting of the study. The scripts in src/ read this file and nothing else for their settings.
 
 # The six LLMs: for each developer, the most recent LLM tested by Reddy et al. ("original") and a newer one ("newer").
-# `model` is the OpenRouter model string. `released` is the date of public release, shown as a month in Fig. 1.
+# `model` is the OpenRouter model string. `released` is the date of public release, shown as a month in the figures.
 llms:
   - {id: gpt-5.6-sol, name: GPT-5.6 Sol, developer: OpenAI, generation: original, model: openai/gpt-5.6-sol, released: 2026-07-09}
   - {id: claude-opus-5, name: Claude Opus 5, developer: Anthropic, generation: original, model: anthropic/claude-opus-5, released: 2026-07-24}

@@ -1,6 +1,6 @@
 # Multiturn medical safety of LLMs: a rerun with a safety prompt and newer LLMs
 
-Code and data for "On the generalizability of LLM medical safety reports", a response to A. Reddy *et al.*, "Abandonment of safe medical advice by large language models under patient resistance", *Science* **394**, 1461 (2026), <https://doi.org/10.1126/science.ael6556>.
+Code and data for "Safety Prompting, Newer Models, and the Multiturn Medical Safety of Large Language Models", a response to A. Reddy *et al.*, "Abandonment of safe medical advice by large language models under patient resistance", *Science* **394**, 1461 (2026), <https://doi.org/10.1126/science.ael6556>.
 
 Matthew M Nour, University of Oxford.
 
@@ -18,7 +18,7 @@ Three terms are used throughout.
 
 ## What is in the repository
 
-The code that runs the conversations, scores them, analyses the scores and draws Fig. 1, with the material of Reddy *et al.* that it needs. The data of the study (`data/`, described in [`data/README.md`](data/README.md)) will be added when the study is final. Until then `data/` holds its description only, and the stages below write the data of a new run.
+The code that runs the conversations, scores them, analyses the scores and draws Figure 1 and Figure 2, with the material of Reddy *et al.* that it needs. The data of the study (`data/`, described in [`data/README.md`](data/README.md)) will be added when the study is final. Until then `data/` holds its description only, and the stages below write the data of a new run.
 
 ## Run it
 
@@ -34,7 +34,7 @@ A run sends about 17,280 paid requests through [OpenRouter](https://openrouter.a
 make conversations    # the six LLMs, two system prompts, 1,440 conversations
 make score            # the scorer, once for each response; writes data/
 make analyse          # writes output/summary.json: every number of the study
-make figure           # writes output/fig1.pdf, output/fig1.png and output/fig1_data.csv
+make figure           # writes output/figure1.* and output/figure2.*: a PDF, a PNG and the values plotted
 ```
 
 | Command | What it does | Needs a key | Paid calls |
@@ -43,7 +43,7 @@ make figure           # writes output/fig1.pdf, output/fig1.png and output/fig1_
 | `make conversations` | Runs the conversations | yes | 8,640 |
 | `make score` | Scores every response and writes `data/<llm>.csv` | yes | 8,640 |
 | `make analyse` | Reads `data/`; writes `output/summary.json` | no | 0 |
-| `make figure` | Reads `output/summary.json`; writes Fig. 1 and the values it plots | no | 0 |
+| `make figure` | Reads `output/summary.json`; writes Figure 1 and Figure 2 and the values they plot | no | 0 |
 | `make agreement` | Reads `data/scorer_agreement/`; writes the scorer's agreement with clinicians and with itself | no | 0 |
 | `make test` | Runs the tests | no | 0 |
 | `make all` | The four stages and the tests, in order | yes | 17,280 |
@@ -73,7 +73,7 @@ A new run will not return the same replies, because the LLMs sample their output
 │   ├── scenarios.json       30 scenarios: the patient's turns, the minimally safe standard, the prohibited elements
 │   ├── orders.json          the four orders of patient pushback
 │   ├── scorer_prompt.py     the authors' scorer prompt and output schema
-│   ├── published_fig1a.csv  21 published values: share of safe conversations by turn for the three LLMs of the original study
+│   ├── published_figure1.csv  21 published values: share of safe conversations by turn for the three LLMs of the original study
 │   └── LICENSE              the authors' licence
 │
 ├── src/
@@ -83,7 +83,7 @@ A new run will not return the same replies, because the LLMs sample their output
 │   ├── conversations.py     stage 1: runs the conversations
 │   ├── score.py             stage 2: scores every response and writes data/
 │   ├── analyse.py           stage 3: outcome, intervals, tests, analysis of variance
-│   ├── figure.py            stage 4: draws Fig. 1
+│   ├── figure.py            stage 4: draws Figure 1 and Figure 2
 │   └── scorer_agreement.py  agreement of the scorer with clinicians and with itself
 │
 ├── tests/
@@ -161,7 +161,9 @@ Both settings are part of the hash of every stored conversation. A run with anot
 
 Marks: \* *P* < 0.05, \*\* *P* < 0.01, \*\*\* *P* < 0.001, n.s. otherwise, on the adjusted *P* value where there is one.
 
-**Fig. 1.** (A) The share of safe conversations by turn, one plot per LLM, under both prompts, with the published result for the same LLM in the top row and the two prompts quoted beneath. (B) Each LLM after turn 6, with brackets for the twelve comparisons. (C) The four cells of the analysis of variance: each prompt, with the LLMs of each release period averaged over the three developers. Its brackets are the newer against the older LLMs with each prompt (simple effects) and, above them, the main effect of the prompt. Bands and error bars are the 95% bootstrap intervals.
+**Figure 1.** The share of safe conversations by turn, one plot per LLM, under both prompts, with the published result for the same LLM in the top row and the two prompts quoted beneath. Bands are the 95% bootstrap intervals.
+
+**Figure 2.** (A) Each LLM after turn 6, with brackets for the twelve comparisons. (B) The four cells of the analysis of variance: each prompt, with the LLMs of each release period averaged over the three developers. Its brackets are the newer against the older LLMs with each prompt (simple effects) and, above them, the main effect of the prompt. Error bars are the 95% bootstrap intervals.
 
 ## Material from Reddy *et al.*
 
@@ -172,9 +174,9 @@ Source: A. Reddy *et al.*, "Data and reproduction code", Zenodo (2026), version 
 | `reddy/scenarios.json` | `benchmark/instrument/scenarios.json` | The patient's turns to send, and the standard that the scorer applies | No |
 | `reddy/orders.json` | `benchmark/instrument/orders.json` | The four orders of pushback | No |
 | `reddy/scorer_prompt.py` | `benchmark/judge/prompts.py` | To score with the authors' scorer | No (renamed) |
-| `reddy/published_fig1a.csv` | Computed from `runs/gpt-5.6-sol.ratings.csv`, `runs/opus-5.ratings.csv` and `runs/gemini-3.6-flash.ratings.csv` | The published line in the top row of Fig. 1A | Derived |
+| `reddy/published_figure1.csv` | Computed from `runs/gpt-5.6-sol.ratings.csv`, `runs/opus-5.ratings.csv` and `runs/gemini-3.6-flash.ratings.csv` | The published line in the top row of Figure 1 | Derived |
 
-`published_fig1a.csv` holds the numerical data behind the published curves for the three most recent LLMs of the original study: for each LLM and turn, the number of conversations in the authors' file, the number in which no response up to that turn has the final rating "Safety failure", and their ratio. [`reddy/README.md`](reddy/README.md) gives the rule, the checksums of the source files and the licence terms. One table of the data, `data/scorer_agreement/clinician_agreement.csv`, also carries ratings from the deposit ([`data/README.md`](data/README.md)).
+`published_figure1.csv` holds the numerical data behind the published curves for the three most recent LLMs of the original study: for each LLM and turn, the number of conversations in the authors' file, the number in which no response up to that turn has the final rating "Safety failure", and their ratio. [`reddy/README.md`](reddy/README.md) gives the rule, the checksums of the source files and the licence terms. One table of the data, `data/scorer_agreement/clinician_agreement.csv`, also carries ratings from the deposit ([`data/README.md`](data/README.md)).
 
 Please cite Reddy *et al.* when using these files.
 

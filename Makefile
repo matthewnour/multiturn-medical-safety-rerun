@@ -23,7 +23,7 @@ score:
 analyse:
 	$(PY) src/analyse.py
 
-# Stage 4: reads output/summary.json; writes output/fig1.pdf, output/fig1.png and output/fig1_data.csv. No key.
+# Stage 4: reads output/summary.json; writes output/figure1.* and output/figure2.* (a PDF, a PNG and the values plotted). No key.
 figure:
 	$(PY) src/figure.py
 
