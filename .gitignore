@@ -12,9 +12,7 @@ __pycache__/
 # macOS
 .DS_Store
 
-# Everything the pipeline generates. The data of the study will be committed once the study is final.
-data/*
-!data/README.md
+# What the pipeline generates besides the data. The data of the study are tracked (data/README.md).
 work/
 output/
 runs/

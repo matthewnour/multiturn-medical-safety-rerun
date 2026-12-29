@@ -43,5 +43,6 @@ The files in reddy/ come from A. Reddy et al., "Data and reproduction code",
 Zenodo (2026), doi:10.5281/zenodo.22036925, and remain under the authors'
 licence, reproduced in reddy/LICENSE: MIT for code, CC BY 4.0 for data and
 study materials. reddy/README.md says which file is which and what was changed.
-Two columns of data/scorer_agreement/clinician_agreement.csv come from the same
+Two columns of data/scorer_agreement/clinician_agreement.csv and the column
+patient_message of the six conversation files in data/ come from the same
 deposit under CC BY 4.0 (data/README.md).

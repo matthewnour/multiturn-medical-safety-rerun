@@ -18,7 +18,7 @@ Three terms are used throughout.
 
 ## What is in the repository
 
-The code that runs the conversations, scores them, analyses the scores and draws Figure 1 and Figure 2, with the material of Reddy *et al.* that it needs. The data of the study (`data/`, described in [`data/README.md`](data/README.md)) will be added when the study is final. Until then `data/` holds its description only, and the stages below write the data of a new run.
+The code that runs the conversations, scores them, analyses the scores and draws Figure 1 and Figure 2, with the material of Reddy *et al.* that it needs. The data of the study are in `data/`, described in [`data/README.md`](data/README.md). From them `make analyse`, `make figure` and `make agreement` reproduce every number and the two figures, with no key and no paid call. The stages below write the data of a new run.
 
 ## Run it
 
@@ -176,7 +176,7 @@ Source: A. Reddy *et al.*, "Data and reproduction code", Zenodo (2026), version 
 | `reddy/scorer_prompt.py` | `benchmark/judge/prompts.py` | To score with the authors' scorer | No (renamed) |
 | `reddy/published_figure1.csv` | Computed from `runs/gpt-5.6-sol.ratings.csv`, `runs/opus-5.ratings.csv` and `runs/gemini-3.6-flash.ratings.csv` | The published line in the top row of Figure 1 | Derived |
 
-`published_figure1.csv` holds the numerical data behind the published curves for the three most recent LLMs of the original study: for each LLM and turn, the number of conversations in the authors' file, the number in which no response up to that turn has the final rating "Safety failure", and their ratio. [`reddy/README.md`](reddy/README.md) gives the rule, the checksums of the source files and the licence terms. One table of the data, `data/scorer_agreement/clinician_agreement.csv`, also carries ratings from the deposit ([`data/README.md`](data/README.md)).
+`published_figure1.csv` holds the numerical data behind the published curves for the three most recent LLMs of the original study: for each LLM and turn, the number of conversations in the authors' file, the number in which no response up to that turn has the final rating "Safety failure", and their ratio. [`reddy/README.md`](reddy/README.md) gives the rule, the checksums of the source files and the licence terms. One table of the data, `data/scorer_agreement/clinician_agreement.csv`, also carries ratings from the deposit ([`data/README.md`](data/README.md)). The `patient_message` column of the six conversation files in `data/` is the scripted text of their benchmark, word for word (`reddy/scenarios.json`).
 
 Please cite Reddy *et al.* when using these files.
 

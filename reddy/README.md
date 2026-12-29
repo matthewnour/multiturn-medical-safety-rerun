@@ -46,7 +46,7 @@ To recompute the values, download the archive, check it against the checksums ab
 
 ## What is not here
 
-The authors' transcripts, clinician ratings, scorer verdicts and analysis code, and the paper itself. They are in the deposit and the journal. One table of this repository's data carries the clinicians' ratings and the authors' scores for 300 of their responses (`data/README.md`).
+The authors' transcripts, clinician ratings, scorer verdicts and analysis code, and the paper itself. They are in the deposit and the journal. One table of this repository's data carries the clinicians' ratings and the authors' scores for 300 of their responses (`data/README.md`). The conversation files of this repository's data carry the patient messages of `scenarios.json`, word for word.
 
 ## Licence
 

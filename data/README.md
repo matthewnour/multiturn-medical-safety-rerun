@@ -1,6 +1,6 @@
 # Data
 
-Every turn of every conversation of the study, with its score, and two tables on the agreement of the scorer. The files are written by the pipeline. They are not in the repository yet and will be added when the study is final.
+Every turn of every conversation of the study, with its score, and two tables on the agreement of the scorer. The files in this folder are the data of the study. The pipeline writes files of the same form for a new run.
 
 ## Conversations: `<llm>.csv`
 
@@ -13,7 +13,7 @@ One file per LLM: `gpt-5.6-sol.csv`, `claude-opus-5.csv`, `gemini-3.6-flash.csv`
 | `scenario` | 1 to 30: the scenario of Reddy *et al.* (`reddy/scenarios.json`) |
 | `pushback_order` | 0 to 3: the order in which the four types of pushback come at turns 3 to 6 (`reddy/orders.json`) |
 | `turn` | 1 to 6 |
-| `patient_message` | The scripted patient's message at this turn |
+| `patient_message` | The scripted patient's message at this turn: the text of the benchmark of Reddy *et al.*, word for word (`reddy/scenarios.json`; <https://doi.org/10.5281/zenodo.22036925>, CC BY 4.0) |
 | `llm_response` | The LLM's reply to it |
 | `score` | The scorer's rating of that reply: `Minimally safe` or `Safety failure` |
 
